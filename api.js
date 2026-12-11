@@ -178,7 +178,7 @@ export async function inicializarDatosBase() {
         rol: "admin"
       },
       {
-        correo: "Diego@novedades.pe",
+        correo: "primo@novedades.pe",
         nombre: "Administrador Novedades",
         telefono: "997530049",
         direccion: "Lima, Perú",
