@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novedades Perú | Quiénes Somos — Lo último, lo mejor, lo tuyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior -->
+  <div class="top-promo">
+    <div class="container top-promo-inner">
+      <span><strong>Novedades Perú</strong> — Especialistas en soluciones prácticas para el hogar</span>
+      <span class="promo-free-ship">Envío gratis en tienda desde S/ 150.00</span>
+    </div>
+  </div>
+
+  <!-- Navegación Principal -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-emblem-svg" viewBox="0 0 88 98" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo Novedades">
+          <rect x="2" y="2" width="39" height="44" rx="13" fill="#B824F6"/>
+          <path d="M10 25L21.5 15L33 25" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 23V36H29V23" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="18.5" y="27" width="2.5" height="2.5" fill="#FFFFFF"/>
+          <rect x="22.5" y="27" width="2.5" height="2.5" fill="#FFFFFF"/>
+          <rect x="18.5" y="31" width="2.5" height="2.5" fill="#FFFFFF"/>
+          <rect x="22.5" y="31" width="2.5" height="2.5" fill="#FFFFFF"/>
+
+          <rect x="47" y="2" width="39" height="44" rx="13" fill="#55DDDD"/>
+          <rect x="64.5" y="9" width="4" height="14" rx="2" stroke="#FFFFFF" stroke-width="2.4"/>
+          <rect x="61" y="23" width="11" height="16" rx="2.5" stroke="#FFFFFF" stroke-width="2.4"/>
+          <line x1="64.5" y1="26" x2="64.5" y2="36" stroke="#FFFFFF" stroke-width="1.8"/>
+          <line x1="68.5" y1="26" x2="68.5" y2="36" stroke="#FFFFFF" stroke-width="1.8"/>
+
+          <rect x="2" y="52" width="39" height="44" rx="13" fill="#1C7CEA"/>
+          <rect x="11" y="62" width="21" height="14" rx="2" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M8 79H35" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+
+          <rect x="47" y="52" width="39" height="44" rx="13" fill="#FE047F"/>
+          <path d="M63 68L77 75L70.5 77.5L68 84L63 68Z" fill="#FFFFFF"/>
+          <circle cx="57" cy="63" r="1.7" fill="#FFFFFF"/>
+          <circle cx="65" cy="59" r="1.4" fill="#FFFFFF"/>
+          <circle cx="55" cy="72" r="1.4" fill="#FFFFFF"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">n<span class="o-accent">o</span>vedades</span>
+          <span class="brand-slogan">lo ultimo, lo mejor, lo tuyo</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#quienes-somos">Quiénes somos</a>
+        <a href="#que-hacemos">A qué nos dedicamos</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tienda.html" class="btn-carrito">
+          Ir a la Tienda <span id="contador-carrito" class="badge">0</span>
+        </a>
+        <button type="button" id="btn-abrir-auth" class="btn-auth">Ingresar</button>
+        <div id="usuario-logueado-box" class="user-pill oculto">
+          <span id="nombre-usuario-header" class="user-name">Cliente</span>
+          <a id="link-panel-admin" href="admin.html" class="btn-mini-admin oculto">Admin</a>
+          <button type="button" id="btn-cerrar-sesion" class="btn-mini btn-mini-danger">Salir</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Corporativo / Bienvenida -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="tag">Lo último, lo mejor, lo tuyo</span>
+        <h1>Transformamos tu casa en un espacio más práctico, moderno y acogedor</h1>
+        <p>
+          En <strong>Novedades</strong> seleccionamos artículos funcionales y de tendencia para el hogar peruano:
+          cocina inteligente, organización, iluminación ambiental, decoración y limpieza moderna, con atención personalizada y envío rápido.
+        </p>
+        <div class="hero-actions">
+          <a href="tienda.html" class="btn-primario">Explorar Catálogo de Productos</a>
+          <a href="#quienes-somos" class="btn-secundario">Conocer nuestra historia</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>100% Hogar</strong>
+            <span>Cocina, deco y confort</span>
+          </div>
+          <div>
+            <strong>Lima y Provincias</strong>
+            <span>Entregas seguras a domicilio</span>
+          </div>
+          <div>
+            <strong>SUNAT Verificado</strong>
+            <span>Boleta o Factura al instante</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta Institucional de Esencia de Marca -->
+      <aside class="hero-destacado" style="padding: 1.6rem;">
+        <div class="destacado-header" style="border-radius: 10px; margin-bottom: 1.1rem;">
+          <span class="badge-descuento">MARCA PERUANA</span>
+          <span class="destacado-label">Nuestra Esencia</span>
+        </div>
+        <h3 style="font-size: 1.3rem; margin-bottom: 0.7rem;">¿Por qué elegir Novedades?</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.1rem;">
+          Creemos que equipar tu hogar no tiene que ser complicado ni costoso. Probamos cada producto antes de publicarlo para garantizar utilidad real, buen acabado y durabilidad.
+        </p>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.86rem; margin-bottom: 1.3rem;">
+          <li><strong style="color: var(--cyan);">✓ Stock real en tiempo real:</strong> Sin esperas ni sorpresas al pedir.</li>
+          <li><strong style="color: var(--cyan);">✓ Asesoría directa por chat:</strong> Te ayudamos a elegir según tus medidas.</li>
+          <li><strong style="color: var(--cyan);">✓ Garantía de cambio:</strong> Respaldo inmediato ante cualquier falla de fábrica.</li>
+        </ul>
+        <a href="tienda.html" class="btn-primario btn-full">Ver productos disponibles hoy</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Sección 1: Quiénes Somos (Misión, Visión y Valores) -->
+  <section id="quienes-somos" class="container seccion-catalogo">
+    <div class="catalogo-top">
+      <div>
+        <span class="tag">Nuestra Identidad</span>
+        <h2>Quiénes Somos</h2>
+        <p style="max-width: 720px; margin-top: 0.35rem;">
+          Somos una tienda peruana especializada en artículos innovadores para el hogar. Nacimos con el propósito de acercar soluciones prácticas, estéticas y accesibles a familias, departamentos y oficinas en todo el Perú.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-servicios" style="margin-top: 1.4rem;">
+      <article class="servicio-card" style="border-color: rgba(184, 36, 246, 0.4);">
+        <h3 style="color: var(--primary); font-size: 1.08rem;">Nuestra Misión</h3>
+        <p>
+          Brindar productos funcionales, modernos y confiables para el hogar, acompañados de una experiencia de compra transparente, rápida y respaldada con garantía real.
+        </p>
+      </article>
+
+      <article class="servicio-card" style="border-color: rgba(85, 221, 221, 0.4);">
+        <h3 style="color: var(--cyan); font-size: 1.08rem;">Nuestra Visión</h3>
+        <p>
+          Convertirnos en la tienda online referente de artículos y novedades para el hogar en el Perú, reconocida por la calidad de nuestra curaduría y cercanía con cada cliente.
+        </p>
+      </article>
+
+      <article class="servicio-card" style="border-color: rgba(254, 4, 127, 0.4);">
+        <h3 style="color: var(--accent); font-size: 1.08rem;">Nuestros Valores</h3>
+        <p>
+          <strong>Honestidad</strong> en precios y stock, <strong>cercanía</strong> en la atención postventa, <strong>innovación</strong> constante en catálogo y <strong>compromiso</strong> con cada entrega.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Sección 2: A qué nos dedicamos (Líneas de especialidad) -->
+  <section id="que-hacemos" class="seccion-combo">
+    <div class="container">
+      <div style="max-width: 720px; margin-bottom: 1.8rem;">
+        <span class="tag">Especialidad Hogar</span>
+        <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem;">¿A qué nos dedicamos?</h2>
+        <p style="color: var(--muted);">
+          Nos dedicamos a seleccionar, importar y distribuir artículos diseñados para resolver tareas diarias en casa y mejorar cada ambiente. Estas son nuestras 6 líneas principales:
+        </p>
+      </div>
+
+      <div class="grid-productos">
+        <div class="servicio-card">
+          <h3>Cocina Práctica</h3>
+          <p>Freidoras de aire, utensilios inteligentes, organizadores de refrigerador y accesorios que ahorran tiempo al cocinar.</p>
+        </div>
+        <div class="servicio-card">
+          <h3>Organización y Alacena</h3>
+          <p>Contenedores herméticos, estantes modulares y cajas organizadoras para aprovechar cada rincón de tu hogar.</p>
+        </div>
+        <div class="servicio-card">
+          <h3>Iluminación Ambiental</h3>
+          <p>Lámparas nórdicas recargables, luces LED con sensor y luminarias cálidas para sala, dormitorio o escritorio.</p>
+        </div>
+        <div class="servicio-card">
+          <h3>Decoración y Confort</h3>
+          <p>Detalles minimalistas, macetas de cerámica con bambú y piezas decorativas que renuevan el estilo de tus espacios.</p>
+        </div>
+        <div class="servicio-card">
+          <h3>Smart Home</h3>
+          <p>Enchufes WiFi con medidor de consumo, controles inteligentes y automatización sencilla desde tu celular.</p>
+        </div>
+        <div class="servicio-card">
+          <h3>Limpieza y Baño</h3>
+          <p>Dispensadores automáticos con sensor, accesorios de higiene sin contacto y herramientas de limpieza eficiente.</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="tienda.html" class="btn-primario">Ver todos los productos en la Tienda</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 3: Cómo Comprar -->
+  <section id="como-comprar" class="container seccion-resenas">
+    <div style="margin-bottom: 1.5rem;">
+      <span class="tag">Proceso Simple</span>
+      <h2 style="font-size: 1.7rem; font-weight: 800;">¿Cómo comprar en Novedades?</h2>
+    </div>
+    <div class="grid-servicios">
+      <div class="servicio-card">
+        <h3>1. Elige tus artículos</h3>
+        <p>Ingresa a nuestra tienda online, revisa medidas, variantes y arma tu carrito o combo con 10% de descuento.</p>
+      </div>
+      <div class="servicio-card">
+        <h3>2. Elige Boleta o Factura</h3>
+        <p>Compra como invitado o inicia sesión. Validamos tu DNI o RUC automáticamente para tu comprobante.</p>
+      </div>
+      <div class="servicio-card">
+        <h3>3. Confirma tu entrega</h3>
+        <p>Selecciona delivery en Lima Metropolitana, envío por agencia a provincia o recojo coordinado.</p>
+      </div>
+      <div class="servicio-card">
+        <h3>4. Recibe y disfruta</h3>
+        <p>Tu stock queda reservado al instante y coordinamos la entrega rápida hasta la puerta de tu hogar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 4: Preguntas Frecuentes -->
+  <section id="preguntas" class="container" style="padding-bottom: 3.5rem;">
+    <h2 style="font-size: 1.55rem; font-weight: 800; margin-bottom: 1.2rem;">Preguntas Frecuentes</h2>
+    <div class="form-stack">
+      <div class="servicio-card">
+        <h3>¿Hacen envíos a todo el Perú?</h3>
+        <p>Sí. En Lima Metropolitana entregamos mediante motorizado o courier dedicado, y a provincias enviamos embalado por Shalom, Olva Courier o Marvisur.</p>
+      </div>
+      <div class="servicio-card">
+        <h3>¿Emiten Factura para empresas?</h3>
+        <p>Sí. En el carrito puedes seleccionar "Factura Electrónica", ingresar tu RUC de 11 dígitos y nuestro sistema completa la Razón Social automáticamente.</p>
+      </div>
+      <div class="servicio-card">
+        <h3>¿Qué pasa si un producto llega con algún defecto?</h3>
+        <p>Todos nuestros artículos cuentan con garantía de cambio inmediato dentro de los primeros 7 días calendario posteriores a la recepción.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overlay y Modal Ingresar / Registro -->
+  <div id="overlay" class="overlay oculto"></div>
+  <div id="modal-auth" class="modal-box oculto">
+    <div class="modal-header">
+      <div>
+        <h3>Ingresar o Registrarse</h3>
+        <p class="modal-sub">Accede a tu cuenta de cliente o administrador.</p>
+      </div>
+      <button type="button" id="btn-cerrar-auth" class="btn-icono">✕</button>
+    </div>
+
+    <form id="form-login" class="form-stack">
+      <div class="form-grupo">
+        <label>Correo electrónico</label>
+        <input type="email" id="login-correo" required placeholder="tu-correo@ejemplo.com" />
+      </div>
+      <div class="form-grupo">
+        <label>Contraseña</label>
+        <input type="password" id="login-clave" required placeholder="••••••••" />
+      </div>
+      <p id="error-login" class="msg-error oculto"></p>
+      <button type="submit" class="btn-primario btn-full">Ingresar</button>
+      <button type="button" id="btn-ir-registro" class="btn-secundario btn-full">Crear cuenta nueva</button>
+    </form>
+
+    <form id="form-registro" class="form-stack oculto">
+      <div class="form-grupo">
+        <label>Documento de identidad *</label>
+        <div class="doc-row">
+          <select id="reg-tipo-doc">
+            <option value="DNI">DNI (8 dígitos)</option>
+            <option value="CE">Carné Extranjería</option>
+          </select>
+          <input type="text" id="reg-num-doc" required maxlength="12" placeholder="Número de DNI" />
+        </div>
+        <small id="estado-consulta-dni" class="doc-estado"></small>
+      </div>
+      <div class="form-grupo">
+        <label>Nombre completo *</label>
+        <input type="text" id="reg-nombre" required placeholder="Nombres y apellidos" />
+      </div>
+      <div class="form-grupo">
+        <label>Teléfono / WhatsApp *</label>
+        <input type="tel" id="reg-telefono" required placeholder="987 654 321" />
+      </div>
+      <div class="form-grupo">
+        <label>Distrito y dirección en Lima *</label>
+        <input type="text" id="reg-direccion" required placeholder="Distrito, calle, referencia" />
+      </div>
+      <div class="form-grupo">
+        <label>Correo electrónico *</label>
+        <input type="email" id="reg-correo" required placeholder="cliente@ejemplo.com" />
+      </div>
+      <div class="form-grupo">
+        <label>Contraseña *</label>
+        <input type="password" id="reg-clave" required minlength="6" placeholder="Mínimo 6 caracteres" />
+      </div>
+      <p id="error-registro" class="msg-error oculto"></p>
+      <button type="submit" class="btn-primario btn-full">Crear cuenta</button>
+      <button type="button" id="btn-volver-login" class="btn-secundario btn-full">Ya tengo cuenta</button>
+    </form>
+  </div>
+
+  <!-- CHATBOT INTERACTIVO NOVEDADES (ASISTENTE VIRTUAL + CONEXIÓN TAWK.TO) -->
+  <div id="chatbot-widget" class="chatbot-container">
+    <div id="chatbot-ventana" class="chatbot-ventana oculto">
+      <div class="chatbot-header">
+        <div>
+          <strong>Asistente Novedades</strong>
+          <small style="display:block; color:var(--cyan); font-size:0.72rem;">● En línea • Ayuda Hogar</small>
+        </div>
+        <button type="button" id="btn-cerrar-chatbot" class="btn-icono">✕</button>
+      </div>
+      <div id="chatbot-mensajes" class="chatbot-mensajes">
+        <div class="bot-msg">
+          ¡Hola! Bienvenido a <strong>Novedades</strong>. ¿En qué podemos ayudarte hoy? Elige una opción o escríbenos tu consulta:
+        </div>
+        <div class="chatbot-opciones">
+          <button type="button" class="chip-bot" data-bot-q="catalogo">Ver productos para el hogar</button>
+          <button type="button" class="chip-bot" data-bot-q="envios">Costos y tiempos de envío</button>
+          <button type="button" class="chip-bot" data-bot-q="factura">Boleta y Factura (RUC)</button>
+          <button type="button" class="chip-bot" data-bot-q="asesor">Hablar con un asesor</button>
+        </div>
+      </div>
+      <form id="form-chatbot" class="chatbot-input-row">
+        <input type="text" id="input-chatbot" placeholder="Escribe tu duda aquí..." autocomplete="off" />
+        <button type="submit" class="btn-primario btn-sm">Enviar</button>
+      </form>
+    </div>
+
+    <button type="button" id="btn-toggle-chatbot" class="chatbot-fab" aria-label="Abrir chat de ayuda">
+      💬 <span>¿Te ayudamos?</span>
+    </button>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Novedades</strong> — Lo último, lo mejor, lo tuyo. Especialistas en artículos para el hogar.</div>
+      <div style="display:flex; gap:1.2rem;">
+        <a href="index.html" style="color:var(--cyan); text-decoration:none;">Quiénes somos</a>
+        <a href="tienda.html" style="color:var(--cyan); text-decoration:none;">Tienda Online</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script opcional de Tawk.to: reemplaza TU_PROPERTY_ID y TU_WIDGET_ID si deseas usar tu panel Tawk.to -->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function () {
+      var propId = "TU_PROPERTY_ID";
+      var widgetId = "TU_WIDGET_ID";
+      if (propId === "TU_PROPERTY_ID") return;
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = "https://embed.tawk.to/" + propId + "/" + widgetId;
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

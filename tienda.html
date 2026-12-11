@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda Hogar | Novedades — Lo último, lo mejor, lo tuyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior -->
+  <div class="top-promo">
+    <div class="container top-promo-inner">
+      <span><strong>Novedades Tienda Hogar</strong> — Stock en tiempo real y entrega rápida</span>
+      <span id="promo-envio-texto" class="promo-free-ship">Envío gratis desde S/ 150.00</span>
+    </div>
+  </div>
+
+  <!-- Recordatorio persistente de carrito -->
+  <div id="banner-recordatorio-carrito" class="banner-recordatorio oculto">
+    <div class="container banner-rec-inner">
+      <span>Tienes <strong id="rec-cant">0</strong> producto(s) esperando en tu carrito (<strong id="rec-total">S/ 0.00</strong>).</span>
+      <div style="display:flex; gap:0.5rem;">
+        <button type="button" id="btn-abrir-carrito-rec" class="btn-mini-cyan">Finalizar pedido</button>
+        <button type="button" id="btn-cerrar-rec" class="btn-mini">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-emblem-svg" viewBox="0 0 88 98" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo Novedades">
+          <rect x="2" y="2" width="39" height="44" rx="13" fill="#B824F6"/>
+          <path d="M10 25L21.5 15L33 25" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 23V36H29V23" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="18.5" y="27" width="2.5" height="2.5" fill="#FFFFFF"/>
+          <rect x="22.5" y="27" width="2.5" height="2.5" fill="#FFFFFF"/>
+          <rect x="18.5" y="31" width="2.5" height="2.5" fill="#FFFFFF"/>
+          <rect x="22.5" y="31" width="2.5" height="2.5" fill="#FFFFFF"/>
+
+          <rect x="47" y="2" width="39" height="44" rx="13" fill="#55DDDD"/>
+          <rect x="64.5" y="9" width="4" height="14" rx="2" stroke="#FFFFFF" stroke-width="2.4"/>
+          <rect x="61" y="23" width="11" height="16" rx="2.5" stroke="#FFFFFF" stroke-width="2.4"/>
+          <line x1="64.5" y1="26" x2="64.5" y2="36" stroke="#FFFFFF" stroke-width="1.8"/>
+          <line x1="68.5" y1="26" x2="68.5" y2="36" stroke="#FFFFFF" stroke-width="1.8"/>
+
+          <rect x="2" y="52" width="39" height="44" rx="13" fill="#1C7CEA"/>
+          <rect x="11" y="62" width="21" height="14" rx="2" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M8 79H35" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+
+          <rect x="47" y="52" width="39" height="44" rx="13" fill="#FE047F"/>
+          <path d="M63 68L77 75L70.5 77.5L68 84L63 68Z" fill="#FFFFFF"/>
+          <circle cx="57" cy="63" r="1.7" fill="#FFFFFF"/>
+          <circle cx="65" cy="59" r="1.4" fill="#FFFFFF"/>
+          <circle cx="55" cy="72" r="1.4" fill="#FFFFFF"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">n<span class="o-accent">o</span>vedades</span>
+          <span class="brand-slogan">lo ultimo, lo mejor, lo tuyo</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Quiénes somos</a>
+        <a href="#catalogo">Productos</a>
+        <a href="#arma-combo">Arma tu Combo</a>
+        <a href="#resenas-clientes">Reseñas</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-favoritos" class="btn-pill" title="Mis favoritos">♡ <span id="contador-favoritos">0</span></button>
+        <button type="button" id="btn-abrir-auth" class="btn-auth">Ingresar / Registro</button>
+
+        <div id="usuario-logueado-box" class="user-pill oculto">
+          <span id="nombre-usuario-header" class="user-name">Cliente</span>
+          <button type="button" id="btn-mis-pedidos" class="btn-mini">Pedidos</button>
+          <a id="link-panel-admin" href="admin.html" class="btn-mini-admin oculto">Admin</a>
+          <button type="button" id="btn-cerrar-sesion" class="btn-mini btn-mini-danger">Salir</button>
+        </div>
+
+        <button type="button" id="btn-abrir-carrito" class="btn-carrito">
+          Carrito <span id="contador-carrito" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Catálogo del Hogar -->
+  <main id="catalogo" class="container seccion-catalogo">
+    <div class="catalogo-top">
+      <div>
+        <span class="tag">Tienda Oficial Hogar</span>
+        <h2>Catálogo para el Hogar</h2>
+        <p id="resumen-catalogo">Cargando artículos...</p>
+      </div>
+      <div class="catalogo-controles">
+        <input type="search" id="input-buscador" class="input-buscador" placeholder="Buscar freidora, organizador, lámpara..." />
+        <select id="select-orden" class="select-orden">
+          <option value="destacados">Destacados</option>
+          <option value="mejor-valorados">Mejor valorados</option>
+          <option value="menor-precio">Precio: menor a mayor</option>
+          <option value="mayor-precio">Precio: mayor a menor</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filtros-bar" id="filtros-categorias">
+      <button type="button" class="filtro-btn activo" data-categoria="Todos">Todos</button>
+      <button type="button" class="filtro-btn" data-categoria="Cocina">Cocina</button>
+      <button type="button" class="filtro-btn" data-categoria="Organización">Organización</button>
+      <button type="button" class="filtro-btn" data-categoria="Iluminación">Iluminación</button>
+      <button type="button" class="filtro-btn" data-categoria="Decoración">Decoración</button>
+      <button type="button" class="filtro-btn" data-categoria="Smart Home">Smart Home</button>
+      <button type="button" class="filtro-btn" data-categoria="Limpieza">Limpieza</button>
+    </div>
+
+    <div id="grid-productos" class="grid-productos"></div>
+
+    <!-- Vistos recientemente -->
+    <div id="seccion-vistos-recientes" class="vistos-box oculto">
+      <div class="vistos-header">
+        <h3>Vistos recientemente</h3>
+        <button type="button" id="btn-limpiar-vistos" class="btn-mini">Limpiar historial</button>
+      </div>
+      <div id="grid-vistos-recientes" class="grid-vistos"></div>
+    </div>
+  </main>
+
+  <!-- Arma tu Combo Hogar -->
+  <section id="arma-combo" class="seccion-combo">
+    <div class="container combo-wrapper">
+      <div class="combo-info">
+        <span class="tag">Ahorro Inteligente</span>
+        <h2>Arma tu Combo Hogar y obtén 10% de descuento</h2>
+        <p>Elige <strong>3 o más artículos distintos</strong> para tu cocina, sala o dormitorio y aplica automáticamente un <strong>10% de descuento</strong> al enviar el combo a tu carrito.</p>
+        <div id="combo-selector-grid" class="combo-selector-grid"></div>
+      </div>
+
+      <aside class="combo-resumen-card">
+        <h3>Tu Combo Personalizado</h3>
+        <p class="modal-sub" id="combo-estado-texto">Selecciona al menos 3 productos disponibles.</p>
+        <div id="combo-lista-seleccionados" class="combo-lista"></div>
+        <div class="combo-totales">
+          <div class="fila-monto"><span>Suma normal:</span><strong id="combo-suma-normal">S/ 0.00</strong></div>
+          <div class="fila-monto" style="color:#4ade80;"><span>Descuento combo (10%):</span><strong id="combo-descuento">- S/ 0.00</strong></div>
+          <div class="fila-total"><span>Total Combo:</span><strong id="combo-total-final">S/ 0.00</strong></div>
+        </div>
+        <button type="button" id="btn-agregar-combo-carrito" class="btn-primario btn-full" disabled>Agregar Combo al Carrito</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Reseñas de Clientes -->
+  <section id="resenas-clientes" class="container seccion-resenas">
+    <div class="resenas-top">
+      <div>
+        <h2>Lo que dicen nuestros clientes</h2>
+        <p>Experiencias reales de hogares equipados con Novedades.</p>
+      </div>
+      <button type="button" id="btn-abrir-resena" class="btn-primario">Escribir una reseña</button>
+    </div>
+    <div id="grid-resenas" class="grid-resenas"></div>
+  </section>
+
+  <!-- Overlay General -->
+  <div id="overlay" class="overlay oculto"></div>
+
+  <!-- Modal Detalle Producto -->
+  <div id="modal-detalle" class="modal-box modal-detalle oculto">
+    <button type="button" id="btn-cerrar-detalle" class="btn-icono btn-flotante">✕</button>
+    <div class="detalle-grid">
+      <div>
+        <div class="detalle-img-wrap">
+          <img id="detalle-img-principal" src="" alt="Producto" />
+        </div>
+        <div id="detalle-miniaturas" class="detalle-thumbs"></div>
+      </div>
+
+      <div>
+        <div class="detalle-badges">
+          <span class="card-cat" id="detalle-cat">Categoría</span>
+          <span class="stock-pill-inline" id="detalle-stock">Stock</span>
+        </div>
+        <h3 id="detalle-titulo" style="font-size:1.35rem; margin-bottom:0.35rem;">Título</h3>
+        <div class="detalle-rating" id="detalle-rating">★★★★★ (0 reseñas)</div>
+        <div class="detalle-precios">
+          <span class="precio-tachado" id="detalle-precio-antes"></span>
+          <span class="precio-destacado" id="detalle-precio">S/ 0.00</span>
+        </div>
+        <p class="detalle-desc" id="detalle-desc"></p>
+
+        <div id="detalle-medidas-box" class="medidas-box oculto"></div>
+
+        <div id="detalle-variantes-box" class="form-grupo oculto" style="margin-bottom:0.85rem;">
+          <label>Selecciona color / presentación:</label>
+          <div id="detalle-variantes-lista" class="variantes-row"></div>
+        </div>
+
+        <div class="detalle-specs">
+          <h4>Especificaciones</h4>
+          <ul id="detalle-specs-lista"></ul>
+        </div>
+
+        <div class="detalle-compra">
+          <div class="cant-box">
+            <button type="button" id="detalle-menos" class="btn-cant">-</button>
+            <strong id="detalle-cantidad">1</strong>
+            <button type="button" id="detalle-mas" class="btn-cant">+</button>
+          </div>
+          <button type="button" id="detalle-agregar-btn" class="btn-primario" style="flex:1;">Agregar al carrito</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Escribir Reseña -->
+  <div id="modal-resena" class="modal-box oculto">
+    <div class="modal-header">
+      <div>
+        <h3>Publicar reseña</h3>
+        <p class="modal-sub">Comparte tu experiencia y sube una foto de tu compra (opcional).</p>
+      </div>
+      <button type="button" id="btn-cerrar-resena" class="btn-icono">✕</button>
+    </div>
+    <form id="form-resena" class="form-stack">
+      <div class="form-grupo">
+        <label>Producto comprado *</label>
+        <select id="resena-producto-select" required></select>
+      </div>
+      <div class="form-grupo">
+        <label>Tu nombre *</label>
+        <input type="text" id="resena-autor" required placeholder="Ej. Carla Mendoza" />
+      </div>
+      <div class="form-grupo">
+        <label>Calificación *</label>
+        <select id="resena-calificacion">
+          <option value="5">★★★★★ (5/5 - Excelente)</option>
+          <option value="4">★★★★☆ (4/5 - Muy bueno)</option>
+          <option value="3">★★★☆☆ (3/5 - Bueno)</option>
+        </select>
+      </div>
+      <div class="form-grupo">
+        <label>Comentario *</label>
+        <textarea id="resena-comentario" rows="3" required placeholder="¿Qué tal quedó en tu casa?"></textarea>
+      </div>
+      <div class="form-grupo">
+        <label>Foto del producto (opcional)</label>
+        <input type="file" id="resena-foto-input" accept="image/*" />
+        <img id="resena-foto-preview" class="foto-preview oculto" alt="Vista previa" />
+      </div>
+      <button type="submit" class="btn-primario btn-full">Publicar reseña</button>
+    </form>
+  </div>
+
+  <!-- Modal Comprobante Digital de Pedido -->
+  <div id="modal-comprobante" class="modal-box oculto">
+    <div class="modal-header">
+      <div>
+        <h3>Pedido Registrado</h3>
+        <p class="modal-sub">Tu stock fue reservado y tu comprobante está listo.</p>
+      </div>
+      <button type="button" id="btn-cerrar-comprobante" class="btn-icono">✕</button>
+    </div>
+    <div id="comprobante-contenido" class="ticket-paper"></div>
+    <div style="display:flex; gap:0.6rem; margin-top:1rem;">
+      <button type="button" id="btn-copiar-comprobante" class="btn-secundario" style="flex:1;">Copiar código</button>
+      <button type="button" id="btn-abrir-whatsapp-comprobante" class="btn-whatsapp" style="flex:1.4;">Enviar por WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Modal Ingresar / Registro -->
+  <div id="modal-auth" class="modal-box oculto">
+    <div class="modal-header">
+      <div>
+        <h3>Ingresar o Registrarse</h3>
+        <p class="modal-sub">Valida tu DNI para agilizar tus entregas a domicilio.</p>
+      </div>
+      <button type="button" id="btn-cerrar-auth" class="btn-icono">✕</button>
+    </div>
+
+    <form id="form-login" class="form-stack">
+      <div class="form-grupo">
+        <label>Correo electrónico</label>
+        <input type="email" id="login-correo" required placeholder="tu-correo@ejemplo.com" />
+      </div>
+      <div class="form-grupo">
+        <label>Contraseña</label>
+        <input type="password" id="login-clave" required placeholder="••••••••" />
+      </div>
+      <p id="error-login" class="msg-error oculto"></p>
+      <button type="submit" class="btn-primario btn-full">Ingresar</button>
+      <button type="button" id="btn-ir-registro" class="btn-secundario btn-full">Crear cuenta nueva</button>
+    </form>
+
+    <form id="form-registro" class="form-stack oculto">
+      <div class="form-grupo">
+        <label>Documento de identidad *</label>
+        <div class="doc-row">
+          <select id="reg-tipo-doc">
+            <option value="DNI">DNI (8 dígitos)</option>
+            <option value="CE">Carné Extranjería</option>
+          </select>
+          <input type="text" id="reg-num-doc" required maxlength="12" placeholder="Número de DNI" />
+        </div>
+        <small id="estado-consulta-dni" class="doc-estado"></small>
+      </div>
+      <div class="form-grupo">
+        <label>Nombre completo *</label>
+        <input type="text" id="reg-nombre" required placeholder="Nombres y apellidos" />
+      </div>
+      <div class="form-grupo">
+        <label>Teléfono / WhatsApp *</label>
+        <input type="tel" id="reg-telefono" required placeholder="987 654 321" />
+      </div>
+      <div class="form-grupo">
+        <label>Distrito y dirección en Lima *</label>
+        <input type="text" id="reg-direccion" required placeholder="Distrito, calle, referencia" />
+      </div>
+      <div class="form-grupo">
+        <label>Correo electrónico *</label>
+        <input type="email" id="reg-correo" required placeholder="cliente@ejemplo.com" />
+      </div>
+      <div class="form-grupo">
+        <label>Contraseña *</label>
+        <input type="password" id="reg-clave" required minlength="6" placeholder="Mínimo 6 caracteres" />
+      </div>
+      <p id="error-registro" class="msg-error oculto"></p>
+      <button type="submit" class="btn-primario btn-full">Crear cuenta</button>
+      <button type="button" id="btn-volver-login" class="btn-secundario btn-full">Ya tengo cuenta</button>
+    </form>
+  </div>
+
+  <!-- Modal Mis Pedidos / Favoritos -->
+  <div id="modal-cuenta" class="modal-box oculto">
+    <div class="modal-header">
+      <h3 id="titulo-modal-cuenta">Mi Cuenta</h3>
+      <button type="button" id="btn-cerrar-cuenta" class="btn-icono">✕</button>
+    </div>
+    <div id="contenido-modal-cuenta" class="form-stack"></div>
+  </div>
+
+  <!-- Drawer Carrito -->
+  <aside id="drawer-carrito" class="drawer oculto">
+    <div class="drawer-header">
+      <h3>Tu Carrito</h3>
+      <button type="button" id="btn-cerrar-carrito" class="btn-icono">✕</button>
+    </div>
+
+    <div id="estado-cliente-carrito" class="drawer-cliente"></div>
+
+    <div class="envio-gratis-bar">
+      <small id="texto-barra-envio">Agrega S/ 150.00 para Envío Gratis</small>
+      <div class="progress-track"><div id="progreso-barra-envio" class="progress-fill"></div></div>
+    </div>
+
+    <div class="drawer-scroll">
+      <div id="lista-carrito"></div>
+
+      <div class="box-panel">
+        <label style="font-size:0.78rem; color:var(--muted); display:block; margin-bottom:0.35rem;">Cupón de descuento (Ej: HOGAR10)</label>
+        <div class="cupon-row">
+          <input type="text" id="input-cupon" placeholder="Ingresa cupón" />
+          <button type="button" id="btn-aplicar-cupon" class="btn-secundario btn-sm">Aplicar</button>
+        </div>
+        <small id="mensaje-cupon" class="msg-ok oculto" style="display:block; margin-top:0.3rem;"></small>
+      </div>
+
+      <div class="box-panel form-stack">
+        <label style="font-size:0.82rem; font-weight:700; color:var(--cyan);">Comprobante y Entrega</label>
+        <div class="form-grupo">
+          <label>Tipo de comprobante</label>
+          <select id="checkout-tipo-comprobante">
+            <option value="BOLETA">Boleta Electrónica (DNI / Consumidor)</option>
+            <option value="FACTURA">Factura Electrónica (RUC 11 dígitos)</option>
+          </select>
+        </div>
+
+        <div id="box-factura-ruc" class="box-ruc form-stack oculto">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.78rem; font-weight:700;">Datos de Facturación</span>
+            <span class="ruc-badge">SUNAT</span>
+          </div>
+          <div class="form-grupo">
+            <label>Número de RUC *</label>
+            <input type="text" id="checkout-ruc" maxlength="11" placeholder="20123456789" />
+            <small id="estado-consulta-ruc" class="doc-estado"></small>
+          </div>
+          <div class="form-grupo">
+            <label>Razón Social *</label>
+            <input type="text" id="checkout-razon-social" placeholder="Nombre de la empresa" />
+          </div>
+          <div class="form-grupo">
+            <label>Dirección Fiscal *</label>
+            <input type="text" id="checkout-direccion-fiscal" placeholder="Domicilio fiscal SUNAT" />
+          </div>
+        </div>
+
+        <div class="form-grupo">
+          <label>Modalidad de entrega</label>
+          <select id="checkout-tipo-entrega">
+            <option value="DELIVERY_LIMA">Delivery en Lima Metropolitana (S/ 12.00)</option>
+            <option value="ENVIO_PROVINCIA">Envío a Provincia por Agencia (S/ 22.00)</option>
+            <option value="RECOJO_TIENDA">Recojo en Punto de Entrega (Gratis)</option>
+          </select>
+        </div>
+
+        <div class="form-grupo">
+          <label>Método de pago</label>
+          <select id="checkout-metodo-pago">
+            <option value="Yape / Plin">Yape / Plin</option>
+            <option value="Transferencia BCP / Interbank">Transferencia BCP / Interbank</option>
+            <option value="Pago contra entrega">Pago contra entrega (Lima)</option>
+          </select>
+        </div>
+
+        <div id="campos-invitado" class="form-stack">
+          <div class="form-grupo">
+            <label>Nombre completo *</label>
+            <input type="text" id="invitado-nombre" placeholder="Ej. Ana Torres" />
+          </div>
+          <div class="form-grupo">
+            <label>Celular / WhatsApp *</label>
+            <input type="tel" id="invitado-telefono" placeholder="Ej. 987 654 321" />
+          </div>
+          <div class="form-grupo">
+            <label>Distrito y dirección de entrega *</label>
+            <input type="text" id="invitado-direccion" placeholder="Ej. Av. Los Héroes 450, San Juan de Miraflores" />
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="check-terminos" checked />
+          <span>Acepto los términos de venta y políticas de garantía de Novedades.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div id="banner-ahorro-total" class="ahorro-banner oculto"></div>
+      <div class="fila-monto"><span>Subtotal:</span><strong id="subtotal-carrito">S/ 0.00</strong></div>
+      <div class="fila-monto"><span>Descuento:</span><strong id="descuento-carrito" style="color:#4ade80;">- S/ 0.00</strong></div>
+      <div class="fila-monto"><span>Envío:</span><strong id="envio-carrito">S/ 0.00</strong></div>
+      <div class="fila-total"><span>Total:</span><strong id="total-carrito">S/ 0.00</strong></div>
+      <button type="button" id="btn-finalizar-whatsapp" class="btn-whatsapp">Confirmar pedido y enviar</button>
+    </div>
+  </aside>
+
+  <!-- CHATBOT INTERACTIVO NOVEDADES -->
+  <div id="chatbot-widget" class="chatbot-container">
+    <div id="chatbot-ventana" class="chatbot-ventana oculto">
+      <div class="chatbot-header">
+        <div>
+          <strong>Asistente Novedades</strong>
+          <small style="display:block; color:var(--cyan); font-size:0.72rem;">● En línea • Ayuda Hogar</small>
+        </div>
+        <button type="button" id="btn-cerrar-chatbot" class="btn-icono">✕</button>
+      </div>
+      <div id="chatbot-mensajes" class="chatbot-mensajes">
+        <div class="bot-msg">
+          ¡Hola! ¿Buscas algún artículo para tu cocina, sala o dormitorio? Pregúntanos sobre medidas, stock o envíos:
+        </div>
+        <div class="chatbot-opciones">
+          <button type="button" class="chip-bot" data-bot-q="cupon">Obtener cupón de descuento</button>
+          <button type="button" class="chip-bot" data-bot-q="envios">Costos y tiempos de envío</button>
+          <button type="button" class="chip-bot" data-bot-q="factura">Boleta y Factura (RUC)</button>
+          <button type="button" class="chip-bot" data-bot-q="asesor">Hablar con un asesor</button>
+        </div>
+      </div>
+      <form id="form-chatbot" class="chatbot-input-row">
+        <input type="text" id="input-chatbot" placeholder="Escribe tu consulta..." autocomplete="off" />
+        <button type="submit" class="btn-primario btn-sm">Enviar</button>
+      </form>
+    </div>
+
+    <button type="button" id="btn-toggle-chatbot" class="chatbot-fab" aria-label="Abrir chat de ayuda">
+      💬 <span>¿Te ayudamos?</span>
+    </button>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Novedades</strong> — Lo último, lo mejor, lo tuyo. Artículos seleccionados para tu hogar.</div>
+      <div style="display:flex; gap:1.2rem;">
+        <a href="index.html" style="color:var(--cyan); text-decoration:none;">Quiénes somos</a>
+        <a href="tienda.html" style="color:var(--cyan); text-decoration:none;">Tienda Online</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

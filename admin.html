@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin | Novedades Hogar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .acciones-celda {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .btn-comp {
+      background: rgba(85, 221, 221, 0.14);
+      color: #55DDDD;
+      border: 1px solid rgba(85, 221, 221, 0.38);
+    }
+    .btn-comp:hover {
+      background: #55DDDD;
+      color: #111224;
+    }
+    .admin-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 11, 24, 0.82);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .admin-modal-box {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #181a30;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 1.35rem;
+      color: #FFFFFF;
+    }
+    .admin-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .comprobante-hoja {
+      background: #111224;
+      border: 1.5px dashed rgba(85, 221, 221, 0.55);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      font-size: 0.83rem;
+    }
+    .comprobante-hoja.es-factura {
+      border-style: solid;
+      border-color: rgba(254, 4, 127, 0.75);
+    }
+    .comprobante-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.85rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .comprobante-tipo-box {
+      border: 1.5px solid #55DDDD;
+      border-radius: 10px;
+      padding: 0.42rem 0.7rem;
+      text-align: center;
+      background: rgba(85, 221, 221, 0.08);
+      flex-shrink: 0;
+    }
+    .comprobante-hoja.es-factura .comprobante-tipo-box {
+      border-color: #FE047F;
+      background: rgba(254, 4, 127, 0.12);
+    }
+    .comprobante-factura-box {
+      margin-top: 0.45rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      background: rgba(254, 4, 127, 0.08);
+      border-left: 3px solid #FE047F;
+      font-size: 0.79rem;
+    }
+    .comprobante-items {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.65rem 0;
+      font-size: 0.8rem;
+    }
+    .comprobante-items th,
+    .comprobante-items td {
+      padding: 0.38rem 0.3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+    .nowrap-monto {
+      white-space: nowrap;
+    }
+    .comprobante-totales {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.82rem;
+    }
+    .comprobante-totales div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .comprobante-total-final {
+      font-size: 1rem !important;
+      font-weight: 800;
+      color: #55DDDD;
+      padding-top: 0.4rem;
+      margin-top: 0.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .comprobante-hoja.es-factura .comprobante-total-final {
+      color: #ff69b4;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        width: 100%;
+        height: auto;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        overflow: visible !important;
+      }
+      body > *:not(#modal-comprobante-admin) {
+        display: none !important;
+      }
+      #modal-comprobante-admin {
+        position: static !important;
+        display: block !important;
+        background: #FFFFFF !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .admin-modal-box {
+        position: static !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+      }
+      .comprobante-hoja {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        border: 1.5px solid #222222 !important;
+        border-radius: 8px !important;
+        padding: 0.85rem 1rem !important;
+        font-size: 0.78rem !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .comprobante-hoja.es-factura {
+        border-color: #9d174d !important;
+      }
+      .comprobante-top {
+        margin-bottom: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+        border-bottom-color: #cccccc !important;
+      }
+      .comprobante-tipo-box {
+        background: #f4f6f8 !important;
+        border-color: #222222 !important;
+        color: #111111 !important;
+      }
+      .comprobante-hoja.es-factura .comprobante-tipo-box {
+        background: #fdf2f8 !important;
+        border-color: #9d174d !important;
+        color: #9d174d !important;
+      }
+      .comprobante-tipo-box div {
+        color: inherit !important;
+      }
+      .comprobante-factura-box {
+        background: #fdf2f8 !important;
+        border-left-color: #9d174d !important;
+        color: #111111 !important;
+      }
+      .comprobante-items {
+        margin: 0.45rem 0 !important;
+        font-size: 0.76rem !important;
+      }
+      .comprobante-items th,
+      .comprobante-items td {
+        padding: 0.28rem 0.25rem !important;
+        border-bottom-color: #dddddd !important;
+      }
+      .comprobante-total-final {
+        color: #111111 !important;
+        border-top-color: #222222 !important;
+        font-size: 0.92rem !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-topbar">
+    <div class="admin-container admin-top-inner">
+      <div class="admin-brand">
+        <span class="admin-logo">n<span style="color:#FE047F;">o</span>vedades <small>ADMIN</small></span>
+        <span id="admin-usuario-badge" class="admin-chip">Sin sesión iniciada</span>
+      </div>
+      <div class="admin-nav">
+        <a href="tienda.html" class="btn-sec">Ver Tienda</a>
+        <a href="index.html" class="btn-sec">Ver Inicio</a>
+        <button type="button" id="btn-admin-salir" class="btn-danger oculto">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="vista-login-admin" class="admin-container" style="max-width:440px; padding-top:3.5rem; padding-bottom:3.5rem;">
+    <div class="card-panel">
+      <h2 style="margin-bottom:0.35rem;">Acceso Administrativo</h2>
+      <p style="font-size:0.84rem; color:#b4b8d4; margin-bottom:1.2rem;">
+        Ingresa con tu cuenta de administrador de Novedades.
+      </p>
+      <form id="form-login-admin" class="admin-form">
+        <div class="campo">
+          <label>Correo administrador *</label>
+          <input type="email" id="admin-login-correo" required placeholder="jeremy@novedades.pe" />
+        </div>
+        <div class="campo">
+          <label>Contraseña *</label>
+          <input type="password" id="admin-login-clave" required placeholder="••••••••" />
+        </div>
+        <p id="admin-login-error" class="oculto" style="font-size:0.82rem; color:#ff80bf; background:rgba(254,4,127,0.16); border:1px solid rgba(254,4,127,0.4); padding:0.55rem 0.75rem; border-radius:8px;"></p>
+        <button type="submit" id="btn-submit-login-admin" class="btn-pri" style="width:100%;">Ingresar al Panel</button>
+      </form>
+    </div>
+  </section>
+
+  <main id="vista-panel-admin" class="admin-container admin-main oculto">
+    <div id="admin-aviso" class="oculto" style="margin-bottom:1rem; padding:0.7rem 1rem; border-radius:10px; background:rgba(85,221,221,0.14); border:1px solid #55DDDD; color:#55DDDD; font-size:0.85rem; font-weight:600;"></div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Productos Hogar</span>
+        <strong id="stat-productos">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Stock Bajo (≤ 5)</span>
+        <strong id="stat-stock-bajo" style="color:#fbbf24;">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Pedidos Registrados</span>
+        <strong id="stat-pedidos" style="color:#55DDDD;">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Ventas Totales</span>
+        <strong id="stat-ventas" style="color:#4ade80;">S/ 0.00</strong>
+      </div>
+    </section>
+
+    <div class="tabs-bar">
+      <button type="button" class="tab-btn activo" data-tab="tab-productos">Inventario Hogar</button>
+      <button type="button" class="tab-btn" data-tab="tab-pedidos">Pedidos de Clientes</button>
+      <button type="button" class="tab-btn" data-tab="tab-usuarios">Administradores y Usuarios</button>
+    </div>
+
+    <section id="tab-productos" class="tab-panel">
+      <div class="panel-grid">
+        <div class="card-panel">
+          <h2 id="titulo-form-producto">Agregar / Editar Producto Hogar</h2>
+          <form id="form-admin-producto" class="admin-form">
+            <input type="hidden" id="prod-id" />
+            <div class="campo">
+              <label>Nombre del artículo *</label>
+              <input type="text" id="prod-titulo" required placeholder="Ej. Organizador Giratorio de Cocina" />
+            </div>
+            <div class="campo-doble">
+              <div class="campo">
+                <label>Categoría Hogar *</label>
+                <select id="prod-categoria" required>
+                  <option value="Cocina">Cocina</option>
+                  <option value="Organización">Organización</option>
+                  <option value="Iluminación">Iluminación</option>
+                  <option value="Decoración">Decoración</option>
+                  <option value="Smart Home">Smart Home</option>
+                  <option value="Limpieza">Limpieza</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label>Stock disponible *</label>
+                <input type="number" id="prod-stock" required min="0" value="10" />
+              </div>
+            </div>
+            <div class="campo-doble">
+              <div class="campo">
+                <label>Precio venta (S/) *</label>
+                <input type="number" id="prod-precio" required step="0.10" min="1" placeholder="59.90" />
+              </div>
+              <div class="campo">
+                <label>Precio anterior (tachado)</label>
+                <input type="number" id="prod-precio-antes" step="0.10" min="0" placeholder="79.90" />
+              </div>
+            </div>
+            <div class="campo">
+              <label>Medidas o capacidad</label>
+              <input type="text" id="prod-medidas" placeholder="Ej. 30 x 20 x 15 cm • Capacidad 2L" />
+            </div>
+            <div class="campo">
+              <label>Variantes / Colores (separados por coma)</label>
+              <input type="text" id="prod-variantes" placeholder="Ej. Blanco Mate, Negro, Bambú" />
+            </div>
+            <div class="campo">
+              <label>URL de imagen *</label>
+              <input type="url" id="prod-imagen" required placeholder="https://..." />
+            </div>
+            <div class="campo">
+              <label>Descripción *</label>
+              <textarea id="prod-descripcion" rows="3" required placeholder="Beneficios y usos en el hogar..."></textarea>
+            </div>
+            <div class="campo">
+              <label>Especificaciones (una por línea)</label>
+              <textarea id="prod-specs" rows="3" placeholder="Material libre de BPA&#10;Fácil de limpiar"></textarea>
+            </div>
+            <div style="display:flex; gap:0.6rem; margin-top:0.4rem;">
+              <button type="submit" class="btn-pri" style="flex:1;">Guardar Producto</button>
+              <button type="button" id="btn-limpiar-form-prod" class="btn-sec">Limpiar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-panel">
+          <h2>Catálogo Actual</h2>
+          <div class="tabla-wrap">
+            <table class="admin-tabla">
+              <thead>
+                <tr>
+                  <th>Artículo</th>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-admin-productos"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-pedidos" class="tab-panel oculto">
+      <div class="card-panel">
+        <h2>Pedidos Recibidos</h2>
+        <div class="tabla-wrap">
+          <table class="admin-tabla">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Cliente / Entrega</th>
+                <th>Comprobante</th>
+                <th>Detalle</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-admin-pedidos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-usuarios" class="tab-panel oculto">
+      <div class="card-panel">
+        <h2>Cuentas Registradas (Clientes y Administradores)</h2>
+        <div class="tabla-wrap">
+          <table class="admin-tabla">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Rol</th>
+                <th>Cambiar Rol</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-admin-usuarios"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-editar-pedido" class="admin-modal-overlay oculto">
+    <div class="admin-modal-box">
+      <div class="admin-modal-head">
+        <h2 style="margin:0;">Editar Pedido <span id="edit-ped-codigo" style="color:#55DDDD;"></span></h2>
+        <button type="button" id="btn-cerrar-edit-ped" class="btn-sec btn-xs">✕</button>
+      </div>
+      <form id="form-editar-pedido" class="admin-form">
+        <input type="hidden" id="edit-ped-id" />
+        <div class="campo-doble">
+          <div class="campo">
+            <label>Cliente *</label>
+            <input type="text" id="edit-ped-cliente" required />
+          </div>
+          <div class="campo">
+            <label>Teléfono *</label>
+            <input type="text" id="edit-ped-telefono" required />
+          </div>
+        </div>
+        <div class="campo">
+          <label>Dirección de entrega *</label>
+          <input type="text" id="edit-ped-direccion" required />
+        </div>
+        <div class="campo-doble">
+          <div class="campo">
+            <label>Tipo de comprobante</label>
+            <select id="edit-ped-comprobante">
+              <option value="BOLETA">BOLETA</option>
+              <option value="FACTURA">FACTURA</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Estado del pedido</label>
+            <select id="edit-ped-estado">
+              <option value="Pendiente de confirmación">Pendiente de confirmación</option>
+              <option value="En preparación">En preparación</option>
+              <option value="En camino">En camino</option>
+              <option value="Entregado">Entregado</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="edit-ped-box-factura" class="oculto" style="background:rgba(254,4,127,0.08); border:1px solid rgba(254,4,127,0.45); padding:0.85rem; border-radius:12px;">
+          <div class="campo">
+            <label>RUC (11 dígitos)</label>
+            <input type="text" id="edit-ped-ruc" maxlength="11" placeholder="20XXXXXXXXX" />
+            <small id="edit-ped-ruc-estado" style="color:#ff80bf;"></small>
+          </div>
+          <div class="campo" style="margin-top:0.65rem;">
+            <label>Razón Social</label>
+            <input type="text" id="edit-ped-razon" placeholder="Razón social de la empresa" />
+          </div>
+          <div class="campo" style="margin-top:0.65rem;">
+            <label>Dirección Fiscal</label>
+            <input type="text" id="edit-ped-dir-fiscal" placeholder="Dirección fiscal SUNAT" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Total del pedido (S/) *</label>
+          <input type="number" id="edit-ped-total" step="0.10" min="0" required />
+        </div>
+
+        <div style="display:flex; gap:0.6rem; margin-top:0.4rem;">
+          <button type="submit" class="btn-pri" style="flex:1;">Guardar Cambios</button>
+          <button type="button" id="btn-cancelar-edit-ped" class="btn-sec">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-comprobante-admin" class="admin-modal-overlay oculto">
+    <div class="admin-modal-box">
+      <div class="admin-modal-head no-print">
+        <h2 style="margin:0;">Generar Comprobante</h2>
+        <button type="button" id="btn-cerrar-comp-admin" class="btn-sec btn-xs">✕</button>
+      </div>
+
+      <div class="no-print" style="display:flex; gap:0.5rem; margin-bottom:0.85rem; flex-wrap:wrap;">
+        <button type="button" id="btn-emitir-boleta" class="btn-sec btn-xs">Emitir como BOLETA</button>
+        <button type="button" id="btn-emitir-factura" class="btn-sec btn-xs">Emitir como FACTURA</button>
+      </div>
+
+      <div id="comp-hoja-contenido" class="comprobante-hoja"></div>
+
+      <div class="no-print" style="display:flex; gap:0.6rem; margin-top:0.9rem; flex-wrap:wrap;">
+        <button type="button" id="btn-imprimir-comp" class="btn-pri" style="flex:1;">Imprimir / Guardar PDF</button>
+        <button type="button" id="btn-whatsapp-comp" class="btn-sec" style="background:#16a34a; color:#fff; border:none;">Enviar por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      inicializarDatosBase,
+      obtenerSesionActual,
+      iniciarSesion,
+      cerrarSesionUsuario,
+      obtenerProductos,
+      guardarProductoAdmin,
+      eliminarProductoAdmin,
+      obtenerPedidosAdmin,
+      actualizarEstadoPedidoAdmin,
+      actualizarPedidoAdmin,
+      eliminarPedidoAdmin,
+      obtenerUsuariosAdmin,
+      cambiarRolUsuarioAdmin,
+      consultarDocumentoPeru
+    } from "./api.js";
+
+    const $ = (id) => document.getElementById(id);
+    const formatoSol = (n) => `S/ ${Number(n || 0).toFixed(2)}`;
+    const WHATSAPP_TIENDA = "51997530049";
+
+    let productos = [];
+    let pedidosCache = [];
+    let pedidoEnComprobante = null;
+
+    function mostrarAviso(texto) {
+      const box = $("admin-aviso");
+      box.textContent = texto;
+      box.classList.remove("oculto");
+      setTimeout(() => box.classList.add("oculto"), 3500);
+    }
+
+    function activarVistaAdmin(sesion) {
+      $("vista-login-admin").classList.add("oculto");
+      $("vista-panel-admin").classList.remove("oculto");
+      $("btn-admin-salir").classList.remove("oculto");
+      $("admin-usuario-badge").textContent = `${sesion.nombre} (${sesion.correo})`;
+    }
+
+    function activarVistaLogin() {
+      $("vista-panel-admin").classList.add("oculto");
+      $("vista-login-admin").classList.remove("oculto");
+      $("btn-admin-salir").classList.add("oculto");
+      $("admin-usuario-badge").textContent = "Sin sesión iniciada";
+    }
+
+    function renderizarHojaComprobante(pedido) {
+      const esFactura = pedido.tipoComprobante === "FACTURA";
+      const serie = esFactura ? "F001" : "B001";
+      const total = Number(pedido.total || 0);
+      const opGravada = total / 1.18;
+      const igv = total - opGravada;
+      const fechaLegible = pedido.fecha
+        ? new Date(pedido.fecha).toLocaleString("es-PE")
+        : new Date().toLocaleString("es-PE");
+
+      const hoja = $("comp-hoja-contenido");
+      hoja.classList.toggle("es-factura", esFactura);
+
+      const filasItems = (pedido.items || []).map(item => `
+        <tr>
+          <td>${item.cantidad}</td>
+          <td>${item.titulo}${item.variante ? ` <small style="opacity:0.75;">(${item.variante})</small>` : ""}</td>
+          <td class="nowrap-monto" style="text-align:right;">${formatoSol(item.precio)}</td>
+          <td class="nowrap-monto" style="text-align:right;">${formatoSol(Number(item.precio || 0) * Number(item.cantidad || 1))}</td>
+        </tr>
+      `).join("");
+
+      const bloqueIdentificacion = esFactura
+        ? `
+          <div class="comprobante-factura-box">
+            <div><strong>RUC:</strong> ${pedido.facturacion?.ruc || "Pendiente de asignar"}</div>
+            <div><strong>Razón Social:</strong> ${pedido.facturacion?.razonSocial || "Pendiente de asignar"}</div>
+            <div><strong>Dirección Fiscal:</strong> ${pedido.facturacion?.direccionFiscal || pedido.cliente?.direccion || "-"}</div>
+          </div>
+        `
+        : `<div><strong>Documento:</strong> ${pedido.cliente?.documento || "Cliente"}</div>`;
+
+      hoja.innerHTML = `
+        <div class="comprobante-top">
+          <div>
+            <strong style="font-size:0.98rem;">novedades</strong>
+            <div style="font-size:0.75rem; opacity:0.8;">Artículos para el Hogar • Lima, Perú</div>
+            <div style="font-size:0.75rem; opacity:0.8;">WhatsApp: +51 997 530 049</div>
+          </div>
+          <div class="comprobante-tipo-box">
+            <div style="font-size:0.68rem; font-weight:800;">${esFactura ? "FACTURA ELECTRÓNICA" : "BOLETA DE VENTA"}</div>
+            <div style="font-size:0.84rem; font-weight:800;" class="nowrap-monto">${serie} - ${pedido.codigo}</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.78rem; display:flex; flex-direction:column; gap:0.2rem;">
+          <div><strong>Fecha:</strong> ${fechaLegible}</div>
+          <div><strong>Cliente:</strong> ${pedido.cliente?.nombre || "-"}</div>
+          <div><strong>Teléfono:</strong> ${pedido.cliente?.telefono || "-"}</div>
+          <div><strong>Dirección entrega:</strong> ${pedido.cliente?.direccion || "-"}</div>
+          ${bloqueIdentificacion}
+          <div><strong>Método de pago:</strong> ${pedido.metodoPago || "Por coordinar"}</div>
+        </div>
+
+        <table class="comprobante-items">
+          <thead>
+            <tr>
+              <th>Cant.</th>
+              <th>Descripción</th>
+              <th class="nowrap-monto" style="text-align:right;">P. Unit.</th>
+              <th class="nowrap-monto" style="text-align:right;">Importe</th>
+            </tr>
+          </thead>
+          <tbody>${filasItems}</tbody>
+        </table>
+
+        <div class="comprobante-totales">
+          <div><span>Op. Gravada:</span><span class="nowrap-monto">${formatoSol(opGravada)}</span></div>
+          <div><span>IGV (18%):</span><span class="nowrap-monto">${formatoSol(igv)}</span></div>
+          ${Number(pedido.descuento || 0) > 0 ? `<div><span>Descuento:</span><span class="nowrap-monto">- ${formatoSol(pedido.descuento)}</span></div>` : ""}
+          <div><span>Envío:</span><span class="nowrap-monto">${Number(pedido.envio || 0) === 0 ? "GRATIS" : formatoSol(pedido.envio)}</span></div>
+          <div class="comprobante-total-final"><span>TOTAL A PAGAR:</span><span class="nowrap-monto">${formatoSol(total)}</span></div>
+        </div>
+      `;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      await inicializarDatosBase();
+      conectarTabs();
+
+      const sesion = obtenerSesionActual();
+      if (sesion && sesion.rol === "admin") {
+        activarVistaAdmin(sesion);
+        await recargarTodo();
+      } else {
+        activarVistaLogin();
+      }
+
+      $("form-login-admin").onsubmit = async (e) => {
+        e.preventDefault();
+        const errBox = $("admin-login-error");
+        const btn = $("btn-submit-login-admin");
+        errBox.classList.add("oculto");
+        btn.disabled = true;
+        btn.textContent = "Verificando...";
+
+        try {
+          const user = await iniciarSesion(
+            $("admin-login-correo").value,
+            $("admin-login-clave").value
+          );
+          if (user.rol !== "admin") {
+            cerrarSesionUsuario();
+            throw new Error("Esta cuenta es de cliente y no tiene permisos de administrador.");
+          }
+          activarVistaAdmin(user);
+          await recargarTodo();
+        } catch (err) {
+          errBox.textContent = err.message || "Error al iniciar sesión.";
+          errBox.classList.remove("oculto");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Ingresar al Panel";
+        }
+      };
+
+      $("btn-admin-salir").onclick = () => {
+        cerrarSesionUsuario();
+        activarVistaLogin();
+      };
+
+      $("btn-limpiar-form-prod").onclick = () => {
+        $("form-admin-producto").reset();
+        $("prod-id").value = "";
+        $("titulo-form-producto").textContent = "Agregar / Editar Producto Hogar";
+      };
+
+      $("form-admin-producto").onsubmit = async (e) => {
+        e.preventDefault();
+        const variantesRaw = $("prod-variantes").value.trim();
+        const specsRaw = $("prod-specs").value.trim();
+        await guardarProductoAdmin({
+          id: $("prod-id").value || undefined,
+          titulo: $("prod-titulo").value.trim(),
+          categoria: $("prod-categoria").value,
+          stock: Number($("prod-stock").value),
+          precio: Number($("prod-precio").value),
+          precioAntes: Number($("prod-precio-antes").value || 0),
+          medidas: $("prod-medidas").value.trim(),
+          variantes: variantesRaw ? variantesRaw.split(",").map(v => v.trim()).filter(Boolean) : [],
+          imagen: $("prod-imagen").value.trim(),
+          imagenes: [$("prod-imagen").value.trim()],
+          descripcion: $("prod-descripcion").value.trim(),
+          specs: specsRaw ? specsRaw.split("\n").map(s => s.trim()).filter(Boolean) : ["Garantía Novedades Perú"]
+        });
+        $("btn-limpiar-form-prod").click();
+        await recargarTodo();
+        mostrarAviso("Producto guardado correctamente en el catálogo.");
+      };
+
+      const cerrarModalEditar = () => $("modal-editar-pedido").classList.add("oculto");
+      $("btn-cerrar-edit-ped").onclick = cerrarModalEditar;
+      $("btn-cancelar-edit-ped").onclick = cerrarModalEditar;
+
+      $("edit-ped-comprobante").onchange = (e) => {
+        $("edit-ped-box-factura").classList.toggle("oculto", e.target.value !== "FACTURA");
+      };
+
+      $("edit-ped-ruc").oninput = async (e) => {
+        const val = e.target.value.replace(/\D/g, "");
+        e.target.value = val;
+        if (val.length === 11) {
+          $("edit-ped-ruc-estado").textContent = "Consultando RUC...";
+          const data = await consultarDocumentoPeru("RUC", val);
+          if (data?.razonSocial) {
+            $("edit-ped-razon").value = data.razonSocial;
+            if (data.direccion) $("edit-ped-dir-fiscal").value = data.direccion;
+            $("edit-ped-ruc-estado").textContent = "RUC encontrado.";
+          } else {
+            $("edit-ped-ruc-estado").textContent = "Ingresa la Razón Social manualmente.";
+          }
+        } else {
+          $("edit-ped-ruc-estado").textContent = "";
+        }
+      };
+
+      $("form-editar-pedido").onsubmit = async (e) => {
+        e.preventDefault();
+        const codigo = $("edit-ped-id").value;
+        const actual = pedidosCache.find(p => (p.codigo || p.id) === codigo);
+        if (!actual) return;
+
+        const tipoComp = $("edit-ped-comprobante").value;
+        const facturacion = tipoComp === "FACTURA"
+          ? {
+              ruc: $("edit-ped-ruc").value.trim(),
+              razonSocial: $("edit-ped-razon").value.trim(),
+              direccionFiscal: $("edit-ped-dir-fiscal").value.trim()
+            }
+          : null;
+
+        await actualizarPedidoAdmin(codigo, {
+          cliente: {
+            ...(actual.cliente || {}),
+            nombre: $("edit-ped-cliente").value.trim(),
+            telefono: $("edit-ped-telefono").value.trim(),
+            direccion: $("edit-ped-direccion").value.trim()
+          },
+          tipoComprobante: tipoComp,
+          facturacion,
+          estado: $("edit-ped-estado").value,
+          total: Number($("edit-ped-total").value)
+        });
+
+        cerrarModalEditar();
+        await recargarTodo();
+        mostrarAviso(`Pedido ${codigo} actualizado.`);
+      };
+
+      $("btn-cerrar-comp-admin").onclick = () => $("modal-comprobante-admin").classList.add("oculto");
+
+      $("btn-emitir-boleta").onclick = async () => {
+        if (!pedidoEnComprobante) return;
+        pedidoEnComprobante = { ...pedidoEnComprobante, tipoComprobante: "BOLETA", facturacion: null };
+        await actualizarPedidoAdmin(pedidoEnComprobante.codigo || pedidoEnComprobante.id, {
+          tipoComprobante: "BOLETA",
+          facturacion: null
+        });
+        renderizarHojaComprobante(pedidoEnComprobante);
+        await recargarTodo();
+      };
+
+      $("btn-emitir-factura").onclick = async () => {
+        if (!pedidoEnComprobante) return;
+        const factActual = pedidoEnComprobante.facturacion || {
+          ruc: pedidoEnComprobante.cliente?.documento?.replace(/\D/g, "").length === 11
+            ? pedidoEnComprobante.cliente.documento.replace(/\D/g, "")
+            : "",
+          razonSocial: pedidoEnComprobante.cliente?.nombre || "",
+          direccionFiscal: pedidoEnComprobante.cliente?.direccion || ""
+        };
+        pedidoEnComprobante = { ...pedidoEnComprobante, tipoComprobante: "FACTURA", facturacion: factActual };
+        await actualizarPedidoAdmin(pedidoEnComprobante.codigo || pedidoEnComprobante.id, {
+          tipoComprobante: "FACTURA",
+          facturacion: factActual
+        });
+        renderizarHojaComprobante(pedidoEnComprobante);
+        await recargarTodo();
+      };
+
+      $("btn-imprimir-comp").onclick = () => window.print();
+
+      $("btn-whatsapp-comp").onclick = () => {
+        if (!pedidoEnComprobante) return;
+        const p = pedidoEnComprobante;
+        const esFac = p.tipoComprobante === "FACTURA";
+        const texto = [
+          `Hola *${p.cliente?.nombre || "cliente"}*, adjuntamos el resumen de tu *${esFac ? "FACTURA" : "BOLETA"}* de *Novedades*:`,
+          `• *Pedido:* ${p.codigo}`,
+          esFac ? `• *RUC:* ${p.facturacion?.ruc || "-"} (${p.facturacion?.razonSocial || "-"})` : "",
+          `• *Total:* ${formatoSol(p.total)}`,
+          `• *Estado:* ${p.estado}`
+        ].filter(Boolean).join("\n");
+        window.open(`https://wa.me/${WHATSAPP_TIENDA}?text=${encodeURIComponent(texto)}`, "_blank");
+      };
+    });
+
+    function conectarTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("activo"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("oculto"));
+          btn.classList.add("activo");
+          $(btn.dataset.tab).classList.remove("oculto");
+        };
+      });
+    }
+
+    async function recargarTodo() {
+      productos = await obtenerProductos();
+      pedidosCache = await obtenerPedidosAdmin();
+      const usuarios = await obtenerUsuariosAdmin();
+
+      $("stat-productos").textContent = productos.length;
+      $("stat-stock-bajo").textContent = productos.filter(p => Number(p.stock) <= 5).length;
+      $("stat-pedidos").textContent = pedidosCache.length;
+      const totalVentas = pedidosCache.reduce((acc, p) => acc + Number(p.total || 0), 0);
+      $("stat-ventas").textContent = formatoSol(totalVentas);
+
+      $("tabla-admin-productos").innerHTML = productos.map(p => `
+        <tr>
+          <td><strong>${p.titulo}</strong></td>
+          <td>${p.categoria}</td>
+          <td class="nowrap-monto">${formatoSol(p.precio)}</td>
+          <td><span class="pill ${p.stock <= 5 ? "pill-warn" : "pill-ok"}">${p.stock} unid.</span></td>
+          <td class="acciones-celda">
+            <button type="button" class="btn-sec btn-xs" data-edit="${p.id}">Editar</button>
+            <button type="button" class="btn-danger btn-xs" data-del="${p.id}">Eliminar</button>
+          </td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll("[data-edit]").forEach(btn => {
+        btn.onclick = () => {
+          const p = productos.find(x => x.id === btn.dataset.edit);
+          if (!p) return;
+          $("prod-id").value = p.id;
+          $("prod-titulo").value = p.titulo;
+          $("prod-categoria").value = p.categoria;
+          $("prod-stock").value = p.stock;
+          $("prod-precio").value = p.precio;
+          $("prod-precio-antes").value = p.precioAntes || "";
+          $("prod-medidas").value = p.medidas || "";
+          $("prod-variantes").value = (p.variantes || []).join(", ");
+          $("prod-imagen").value = p.imagen;
+          $("prod-descripcion").value = p.descripcion;
+          $("prod-specs").value = (p.specs || []).join("\n");
+          $("titulo-form-producto").textContent = `Editando: ${p.titulo}`;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
+
+      document.querySelectorAll("[data-del]").forEach(btn => {
+        btn.onclick = async () => {
+          if (confirm("¿Seguro que deseas eliminar este artículo?")) {
+            await eliminarProductoAdmin(btn.dataset.del);
+            await recargarTodo();
+            mostrarAviso("Artículo eliminado.");
+          }
+        };
+      });
+
+      $("tabla-admin-pedidos").innerHTML = pedidosCache.length
+        ? pedidosCache.map(ped => {
+            const cod = ped.codigo || ped.id;
+            return `
+              <tr>
+                <td class="nowrap-monto"><strong>${cod}</strong></td>
+                <td>${ped.cliente?.nombre || "-"}<br><small style="color:#b4b8d4;">${ped.cliente?.telefono || ""} • ${ped.cliente?.direccion || ""}</small></td>
+                <td>${ped.tipoComprobante || "BOLETA"}${ped.facturacion ? `<br><small style="color:#ff80bf;">RUC: ${ped.facturacion.ruc} — ${ped.facturacion.razonSocial}</small>` : ""}</td>
+                <td>${(ped.items || []).map(i => `${i.cantidad}x ${i.titulo}`).join("<br>")}</td>
+                <td class="nowrap-monto"><strong>${formatoSol(ped.total)}</strong></td>
+                <td>
+                  <select class="select-estado" data-pedido-estado="${cod}">
+                    <option value="Pendiente de confirmación" ${ped.estado === "Pendiente de confirmación" ? "selected" : ""}>Pendiente</option>
+                    <option value="En preparación" ${ped.estado === "En preparación" ? "selected" : ""}>En preparación</option>
+                    <option value="En camino" ${ped.estado === "En camino" ? "selected" : ""}>En camino</option>
+                    <option value="Entregado" ${ped.estado === "Entregado" ? "selected" : ""}>Entregado</option>
+                  </select>
+                </td>
+                <td class="acciones-celda">
+                  <button type="button" class="btn-comp btn-xs" data-gen-comp="${cod}">Boleta / Factura</button>
+                  <button type="button" class="btn-sec btn-xs" data-edit-ped="${cod}">Editar</button>
+                  <button type="button" class="btn-danger btn-xs" data-del-ped="${cod}">Borrar</button>
+                </td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="7" style="text-align:center; color:#b4b8d4;">Aún no hay pedidos registrados.</td></tr>`;
+
+      document.querySelectorAll("[data-pedido-estado]").forEach(sel => {
+        sel.onchange = async () => {
+          await actualizarEstadoPedidoAdmin(sel.dataset.pedidoEstado, sel.value);
+          mostrarAviso(`Estado del pedido ${sel.dataset.pedidoEstado} actualizado.`);
+        };
+      });
+
+      document.querySelectorAll("[data-gen-comp]").forEach(btn => {
+        btn.onclick = () => {
+          const ped = pedidosCache.find(p => (p.codigo || p.id) === btn.dataset.genComp);
+          if (!ped) return;
+          pedidoEnComprobante = { ...ped };
+          renderizarHojaComprobante(pedidoEnComprobante);
+          $("modal-comprobante-admin").classList.remove("oculto");
+        };
+      });
+
+      document.querySelectorAll("[data-edit-ped]").forEach(btn => {
+        btn.onclick = () => {
+          const ped = pedidosCache.find(p => (p.codigo || p.id) === btn.dataset.editPed);
+          if (!ped) return;
+          const cod = ped.codigo || ped.id;
+          $("edit-ped-id").value = cod;
+          $("edit-ped-codigo").textContent = cod;
+          $("edit-ped-cliente").value = ped.cliente?.nombre || "";
+          $("edit-ped-telefono").value = ped.cliente?.telefono || "";
+          $("edit-ped-direccion").value = ped.cliente?.direccion || "";
+          const tipo = ped.tipoComprobante || "BOLETA";
+          $("edit-ped-comprobante").value = tipo;
+          $("edit-ped-box-factura").classList.toggle("oculto", tipo !== "FACTURA");
+          $("edit-ped-ruc").value = ped.facturacion?.ruc || "";
+          $("edit-ped-razon").value = ped.facturacion?.razonSocial || "";
+          $("edit-ped-dir-fiscal").value = ped.facturacion?.direccionFiscal || "";
+          $("edit-ped-estado").value = ped.estado || "Pendiente de confirmación";
+          $("edit-ped-total").value = Number(ped.total || 0);
+          $("modal-editar-pedido").classList.remove("oculto");
+        };
+      });
+
+      document.querySelectorAll("[data-del-ped]").forEach(btn => {
+        btn.onclick = async () => {
+          const cod = btn.dataset.delPed;
+          if (confirm(`¿Seguro que deseas borrar el pedido ${cod}?`)) {
+            await eliminarPedidoAdmin(cod);
+            await recargarTodo();
+            mostrarAviso(`Pedido ${cod} eliminado.`);
+          }
+        };
+      });
+
+      $("tabla-admin-usuarios").innerHTML = usuarios.map(u => `
+        <tr>
+          <td><strong>${u.nombre}</strong></td>
+          <td>${u.correo}</td>
+          <td>${u.telefono || "-"}</td>
+          <td><span class="pill ${u.rol === "admin" ? "pill-admin" : "pill-ok"}">${(u.rol || "cliente").toUpperCase()}</span></td>
+          <td>
+            <select class="select-estado" data-rol-usuario="${u.correo}">
+              <option value="cliente" ${u.rol === "cliente" ? "selected" : ""}>Cliente</option>
+              <option value="admin" ${u.rol === "admin" ? "selected" : ""}>Administrador</option>
+            </select>
+          </td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll("[data-rol-usuario]").forEach(sel => {
+        sel.onchange = async () => {
+          await cambiarRolUsuarioAdmin(sel.dataset.rolUsuario, sel.value);
+          await recargarTodo();
+          mostrarAviso(`Rol actualizado para ${sel.dataset.rolUsuario}.`);
+        };
+      });
+    }
+  </script>
+</body>
+</html>

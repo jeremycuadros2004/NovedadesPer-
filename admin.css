@@ -1,0 +1,378 @@
+/* ============================================================================
+   ESTILOS DEL PANEL ADMIN: NOVEDADES HOGAR
+   ============================================================================ */
+:root {
+  --bg: #111224;
+  --surface: #181a30;
+  --surface-2: #20233f;
+  --text: #FFFFFF;
+  --muted: #b4b8d4;
+  --border: rgba(255, 255, 255, 0.12);
+  --primary: #B824F6;
+  --primary-hover: #9d17d8;
+  --accent: #FE047F;
+  --cyan: #55DDDD;
+  --azure: #1C7CEA;
+  --emerald: #4ade80;
+  --amber: #fbbf24;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.admin-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Barra superior */
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(24, 26, 48, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+}
+
+.admin-top-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.admin-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.admin-logo small {
+  background: var(--primary);
+  color: #FFFFFF;
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  vertical-align: middle;
+  margin-left: 0.25rem;
+}
+
+.admin-chip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cyan);
+  background: rgba(85, 221, 221, 0.12);
+  border: 1px solid rgba(85, 221, 221, 0.3);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.admin-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+/* Contenedor principal */
+.admin-main {
+  padding: 1.8rem 0 3.5rem;
+}
+
+/* Métricas */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.3rem;
+}
+
+.stat-card span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.stat-card strong {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Pestañas */
+.tabs-bar {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+}
+
+.tab-btn {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.58rem 1.15rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--cyan);
+  color: var(--text);
+}
+
+.tab-btn.activo {
+  background: var(--azure);
+  color: #FFFFFF;
+  border-color: var(--azure);
+}
+
+/* Paneles y formularios */
+.panel-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 410px) 1fr;
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.card-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.35rem;
+}
+
+.card-panel h2 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--cyan);
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.campo label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea,
+.select-estado {
+  width: 100%;
+  background: #13152a;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text);
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-form textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.admin-form input::placeholder,
+.admin-form textarea::placeholder {
+  color: #7c82a6;
+}
+
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus,
+.select-estado:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(85, 221, 221, 0.14);
+}
+
+.admin-form select option,
+.select-estado option {
+  background: #181a30;
+  color: #FFFFFF;
+}
+
+/* Botones */
+.btn-pri,
+.btn-sec,
+.btn-danger {
+  padding: 0.64rem 1rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.84rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: all 0.15s ease;
+}
+
+.btn-pri {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-pri:hover {
+  background: var(--primary-hover);
+}
+
+.btn-sec {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-sec:hover {
+  border-color: var(--cyan);
+}
+
+.btn-danger {
+  background: rgba(254, 4, 127, 0.18);
+  color: #ff80bf;
+  border: 1px solid rgba(254, 4, 127, 0.35);
+}
+
+.btn-danger:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-xs {
+  padding: 0.36rem 0.65rem;
+  font-size: 0.76rem;
+  border-radius: 8px;
+}
+
+/* Tablas */
+.tabla-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.admin-tabla th,
+.admin-tabla td {
+  padding: 0.78rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: middle;
+}
+
+.admin-tabla th {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-tabla tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.pill-ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--emerald);
+}
+
+.pill-warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--amber);
+}
+
+.pill-admin {
+  background: rgba(184, 36, 246, 0.22);
+  color: #e879f9;
+}
+
+@media (max-width: 920px) {
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .campo-doble {
+    grid-template-columns: 1fr;
+  }
+}
