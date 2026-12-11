@@ -169,8 +169,8 @@ export async function inicializarDatosBase() {
     const admins = [
       {
         correo: "jeremy@novedades.pe",
-        nombre: "Jeremy Rodríguez (Admin)",
-        telefono: "997530049",
+        nombre: "Administrador Novedades",
+        telefono: "902797797",
         direccion: "Lima, Perú",
         tipoDoc: "DNI",
         numDoc: "",
@@ -178,8 +178,8 @@ export async function inicializarDatosBase() {
         rol: "admin"
       },
       {
-        correo: "primo@novedades.pe",
-        nombre: "Co-Administrador Novedades",
+        correo: "Diego@novedades.pe",
+        nombre: "Administrador Novedades",
         telefono: "997530049",
         direccion: "Lima, Perú",
         tipoDoc: "DNI",
